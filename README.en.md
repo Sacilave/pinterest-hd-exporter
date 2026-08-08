@@ -2,14 +2,25 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-<p align="center">
-  <img src="docs/cover.jpg" alt="Pinterest HD Exporter Cover" width="900">
-</p>
-
 > **Recover Pinterest Collage layouts and assets for batch high-quality image export.**  
 > v1.0.0 · Windows / Linux · 中文 / English · Unofficial · **PolyForm Noncommercial 1.0.0 (commercial use prohibited)**
 
 Pinterest Collages are often downloadable only as relatively low-resolution published images, even when their Remix workflow still exposes layer data and higher-resolution assets. Pinterest HD Exporter reconstructs supported Collages from the data the Web client actually loads instead of simply enlarging the flattened image.
+
+<table>
+  <tr>
+    <td align="center">
+      <strong>Before</strong><br>
+      Original Pinterest download<br><br>
+      <img src="docs/cover1.jpg" alt="Before" width="600">
+    </td>
+    <td align="center">
+      <strong>After</strong><br>
+      Reconstructed high-resolution export<br><br>
+      <img src="docs/cover2.png" alt="After" width="600">
+    </td>
+  </tr>
+</table>
 
 ### ✨ Highlights
 

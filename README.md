@@ -2,14 +2,25 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-<p align="center">
-  <img src="docs/cover.jpg" alt="Pinterest HD Exporter Cover" width="900">
-</p>
-
 > **恢复 Pinterest Collage 布局与素材，支持批量高清导出 Pinterest 图片。**  
 > v1.0.0 · Windows / Linux · 中文 / English · 非官方项目 · **PolyForm Noncommercial 1.0.0（禁止商用）**
 
 Pinterest 的 **Collage（拼贴）Pin** 发布后，正常下载到的成品图往往分辨率不高，画幅也未必适合桌面壁纸；但网页的 Remix/Collage 工作流仍可能加载原始图层、抠图、位置、缩放、遮罩和文字等数据。Pinterest HD Exporter 会尽可能利用这些数据重新合成高清 PNG，而不是把低清成品简单放大。
+
+<table>
+  <tr>
+    <td align="center">
+      <strong>Before</strong><br>
+      Original Pinterest download<br><br>
+      <img src="docs/cover1.jpg" alt="Before" width="600">
+    </td>
+    <td align="center">
+      <strong>After</strong><br>
+      Reconstructed high-resolution export<br><br>
+      <img src="docs/cover2.png" alt="After" width="600">
+    </td>
+  </tr>
+</table>
 
 ### ✨ 核心能力
 
@@ -127,7 +138,7 @@ chmod +x INSTALL_LINUX_DEPS.sh
 ```
 
 
-## 🛠️ 从源码运行（已安装 Node.js 22+）
+## 🛠️ Git Clone 从源码运行（已安装 Node.js 22+）
 
 如果你本地已经安装 **Node.js 22+、npm 和 Git**，也可以直接 Clone 仓库运行。此方式适合开发、调试，或希望直接使用最新源码的用户。
 
