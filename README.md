@@ -10,14 +10,20 @@ Pinterest 的 **Collage（拼贴）Pin** 发布后，正常下载到的成品图
 <table>
   <tr>
     <td align="center">
-      <strong>Before</strong><br>
-      Original Pinterest download<br><br>
-      <img src="docs/cover1.jpg" alt="Before" width="600">
+      Pinterest 官方下载结果 · <strong>低清</strong><br><br>
+      <img src="docs/cover1.jpg" alt="原始低清下载" width="600"><br><br>
+      来源：
+      <a href="https://www.pinterest.com/pin/1058627456181954577/">
+        Kawaii PC Wallpaper
+      </a>
     </td>
     <td align="center">
-      <strong>After</strong><br>
-      Reconstructed high-resolution export<br><br>
-      <img src="docs/cover2.png" alt="After" width="600">
+      Pinterest HD Exporter 高清恢复结果 · <strong>高清</strong><br><br>
+      <img src="docs/cover2.png" alt="高清重建导出" width="600"><br><br>
+      来源：
+      <a href="https://www.pinterest.com/pin/1058627456181954577/">
+        Kawaii PC Wallpaper
+      </a>
     </td>
   </tr>
 </table>

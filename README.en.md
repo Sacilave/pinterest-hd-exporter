@@ -10,14 +10,20 @@ Pinterest Collages are often downloadable only as relatively low-resolution publ
 <table>
   <tr>
     <td align="center">
-      <strong>Before</strong><br>
-      Original Pinterest download<br><br>
-      <img src="docs/cover1.jpg" alt="Before" width="600">
+      Official Pinterest Download · <strong>Low Resolution</strong><br><br>
+      <img src="docs/cover1.jpg" alt="Original low-resolution download" width="600"><br><br>
+      Demo:
+      <a href="https://www.pinterest.com/pin/1058627456181954577/">
+        Kawaii PC Wallpaper
+      </a>
     </td>
     <td align="center">
-      <strong>After</strong><br>
-      Reconstructed high-resolution export<br><br>
-      <img src="docs/cover2.png" alt="After" width="600">
+      Pinterest HD Exporter Reconstruction · <strong>High Resolution</strong><br><br>
+      <img src="docs/cover2.png" alt="High-resolution reconstruction export" width="600"><br><br>
+      Demo:
+      <a href="https://www.pinterest.com/pin/1058627456181954577/">
+        Kawaii PC Wallpaper
+      </a>
     </td>
   </tr>
 </table>
