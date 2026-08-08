@@ -2,12 +2,16 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-> **把 Pinterest Collage 重新渲染成最大原生分辨率 / 自定义尺寸高清图，也能直接导出普通静态 Pin 的最高可用原图。**  
+<p align="center">
+  <img src="docs/cover.jpg" alt="Pinterest HD Exporter Cover" width="900">
+</p>
+
+> **恢复 Pinterest Collage 布局与素材，支持批量高清导出 Pinterest 图片。**  
 > v1.0.0 · Windows / Linux · 中文 / English · 非官方项目 · **PolyForm Noncommercial 1.0.0（禁止商用）**
 
 Pinterest 的 **Collage（拼贴）Pin** 发布后，正常下载到的成品图往往分辨率不高，画幅也未必适合桌面壁纸；但网页的 Remix/Collage 工作流仍可能加载原始图层、抠图、位置、缩放、遮罩和文字等数据。Pinterest HD Exporter 会尽可能利用这些数据重新合成高清 PNG，而不是把低清成品简单放大。
 
-v1.0.0 同时支持：
+### ✨ 核心能力
 
 - **Collage 高清重建**：默认自动输出“最大原生分辨率”（保持构图比例、不裁切），也可自定义尺寸；
 - **普通静态图片 Pin**：保存 Pinterest 当前真正暴露的最高分辨率源图，不虚假放大；
@@ -18,29 +22,31 @@ v1.0.0 同时支持：
 - **Windows / Linux**：GitHub Release 便携包解压即用。
 
 > [!IMPORTANT]
-> 本项目不是通用 Pinterest 下载器。视频 Pin、Idea/Story Pin、Board/Profile/Search 页面等仍不属于稳定支持范围。项目与 Pinterest 无隶属、合作或官方授权关系；请只处理你有权使用的内容。
+> **请先确认支持范围：** 本项目不是通用 Pinterest 下载器。视频 Pin、Idea/Story Pin、Board/Profile/Search 页面等仍不属于稳定支持范围。项目与 Pinterest 无隶属、合作或官方授权关系；请只处理你有权使用的内容。
 
-## 目录
+## 📚 目录
 
-- [第一次使用：只看这里](#第一次使用只看这里)
-- [支持什么，不支持什么](#支持什么不支持什么)
-- [批量导出](#批量导出)
-- [文字与字体还原](#文字与字体还原)
-- [输出文件](#输出文件)
-- [命令行用法](#命令行用法)
-- [工作原理](#工作原理)
-- [可靠性与限制](#可靠性与限制)
-- [Windows / Linux Release](#windows--linux-release)
-- [安全与隐私](#安全与隐私)
-- [开发与测试](#开发与测试)
-- [发布 Release](#发布-release)
-- [法律与负责任使用](#法律与负责任使用)
+- [🚀 使用教程](#usage-guide)
+- [✅ 支持范围](#supported-inputs)
+- [📦 批量导出](#batch-export)
+- [🔤 文字与字体还原](#text-fonts)
+- [📁 输出文件](#outputs)
+- [⌨️ 命令行用法](#cli)
+- [⚙️ 工作原理](#how-it-works)
+- [⚠️ 可靠性与限制](#limitations)
+- [📦 Windows / Linux Release](#portable-releases)
+- [🔐 安全与隐私](#security-privacy)
+- [🛠️ 开发与测试](#development)
+- [🚀 发布 Release](#release)
+- [⚖️ 法律与负责任使用](#legal)
+- [📜 License](#license)
 
 ---
 
-# 第一次使用：只看这里
+<a id="usage-guide"></a>
+# 🚀 使用教程
 
-## Windows
+## 🪟 Windows（Release 便携版）
 
 1. 从 GitHub **Releases** 下载：
 
@@ -98,7 +104,7 @@ https://www.pinterest.com/pin/1234567890/
 
 按 Enter 后可以继续处理下一张，不需要重新运行 `npm start` 或重新双击程序。
 
-## Linux
+## 🐧 Linux（Release 便携版）
 
 下载：
 
@@ -120,9 +126,49 @@ chmod +x INSTALL_LINUX_DEPS.sh
 ./INSTALL_LINUX_DEPS.sh
 ```
 
+
+## 🛠️ 从源码运行（已安装 Node.js 22+）
+
+如果你本地已经安装 **Node.js 22+、npm 和 Git**，也可以直接 Clone 仓库运行。此方式适合开发、调试，或希望直接使用最新源码的用户。
+
+1. 在 GitHub 仓库页面点击 **Code → HTTPS**，复制仓库地址，然后执行：
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+```
+
+2. 安装 npm 依赖：
+
+```bash
+npm install
+```
+
+3. 安装与当前 Playwright 版本匹配的 Chromium：
+
+```bash
+npm run setup-browser
+```
+
+4. 启动：
+
+```bash
+npm start
+```
+
+之后再次使用时，通常只需要：
+
+```bash
+npm start
+```
+
+> [!TIP]
+> Windows / Linux 的源码启动器也会在首次运行时尝试自动初始化依赖。若你希望明确控制安装过程，使用上面的命令最直观。
+
 ---
 
-# 支持什么，不支持什么
+<a id="supported-inputs"></a>
+# ✅ 支持范围
 
 | Pinterest 输入 | v1.0.0 行为 |
 |---|---|
@@ -145,7 +191,8 @@ Pinterest 官方说明 Collage 可以由完整 Pin、Pin 中的抠图、上传�
 
 ---
 
-# 批量导出
+<a id="batch-export"></a>
+# 📦 批量导出
 
 v1.0.0 新增批量队列。**默认顺序处理，不同时开启多个 Pinterest 浏览器**，以减少登录会话冲突和不必要的请求压力。
 
@@ -234,7 +281,8 @@ renders/Batch 2026-08-08 210215/
 
 ---
 
-# 文字与字体还原
+<a id="text-fonts"></a>
+# 🔤 文字与字体还原
 
 ## 为什么之前会出现“字号对，但字体像默认字体”？
 
@@ -320,7 +368,8 @@ fallback-font
 
 ---
 
-# 输出文件
+<a id="outputs"></a>
+# 📁 输出文件
 
 ## Collage
 
@@ -379,7 +428,8 @@ Batch 2026-08-08 210215/
 
 ---
 
-# 命令行用法
+<a id="cli"></a>
+# ⌨️ 命令行用法
 
 ```bash
 pinterest-hd-exporter [command] [options]
@@ -436,7 +486,8 @@ pinterest-hd-exporter export URL --lang en
 
 ---
 
-# 工作原理
+<a id="how-it-works"></a>
+# ⚙️ 工作原理
 
 ## Collage 路径
 
@@ -484,7 +535,8 @@ Chromium 优先下载，Node fetch 备用
 
 ---
 
-# 可靠性与限制
+<a id="limitations"></a>
+# ⚠️ 可靠性与限制
 
 已经实际验证/回归的项目侧能力包括：
 
@@ -513,7 +565,8 @@ Chromium 优先下载，Node fetch 备用
 
 ---
 
-# Windows / Linux Release
+<a id="portable-releases"></a>
+# 📦 Windows / Linux Release
 
 GitHub Actions 在 Tag `v*` 时自动构建：
 
@@ -547,7 +600,8 @@ Pinterest-HD-Exporter.cmd
 
 ---
 
-# 安全与隐私
+<a id="security-privacy"></a>
+# 🔐 安全与隐私
 
 运行数据默认不会提交到 Git：
 
@@ -570,7 +624,8 @@ Renderer 对 Capture 内的远程素材 URL 仍限制在 Pinterest `*.pinimg.com
 
 ---
 
-# 开发与测试
+<a id="development"></a>
+# 🛠️ 开发与测试
 
 ```bash
 npm install
@@ -606,7 +661,8 @@ src/
 
 ---
 
-# 发布 Release
+<a id="release"></a>
+# 🚀 发布 Release
 
 ```bash
 git tag v1.0.0
@@ -619,7 +675,8 @@ git push origin v1.0.0
 
 ---
 
-# 法律与负责任使用
+<a id="legal"></a>
+# ⚖️ 法律与负责任使用
 
 本工具是非官方研究/实用项目，依赖 Pinterest 当前网页实际暴露给浏览器的数据。Pinterest 的功能、网页结构和服务条款可能变化。
 
@@ -635,7 +692,8 @@ git push origin v1.0.0
 
 ---
 
-## License
+<a id="license"></a>
+# 📜 License
 
 本项目源码采用 **PolyForm Noncommercial License 1.0.0**：源码公开，但**禁止商业使用**。完整条款见 [`LICENSE`](LICENSE)。
 

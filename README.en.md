@@ -2,12 +2,16 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-> **Re-render Pinterest Collages at automatic maximum native resolution or a custom size, and export the highest available source from standard static-image Pins.**  
+<p align="center">
+  <img src="docs/cover.jpg" alt="Pinterest HD Exporter Cover" width="900">
+</p>
+
+> **Recover Pinterest Collage layouts and assets for batch high-quality image export.**  
 > v1.0.0 · Windows / Linux · 中文 / English · Unofficial · **PolyForm Noncommercial 1.0.0 (commercial use prohibited)**
 
 Pinterest Collages are often downloadable only as relatively low-resolution published images, even when their Remix workflow still exposes layer data and higher-resolution assets. Pinterest HD Exporter reconstructs supported Collages from the data the Web client actually loads instead of simply enlarging the flattened image.
 
-v1.0.0 adds:
+### ✨ Highlights
 
 - Collage reconstruction at **automatic maximum native resolution** or a custom size;
 - direct highest-source export for ordinary static-image Pins;
@@ -17,28 +21,30 @@ v1.0.0 adds:
 - portable Windows and Linux releases.
 
 > [!IMPORTANT]
-> This is not a universal Pinterest downloader. Video Pins, Idea/Story Pins, Board/Profile/Search pages, and unpublished drafts are outside the stable support scope. This project is not affiliated with or endorsed by Pinterest.
+> **Check the supported scope first:** this is not a universal Pinterest downloader. Video Pins, Idea/Story Pins, Board/Profile/Search pages, and unpublished drafts are outside the stable support scope. This project is not affiliated with or endorsed by Pinterest.
 
-## Contents
+## 📚 Contents
 
-- [First use](#first-use)
-- [Supported inputs](#supported-inputs)
-- [Batch export](#batch-export)
-- [Text and font reconstruction](#text-and-font-reconstruction)
-- [Outputs](#outputs)
-- [CLI](#cli)
-- [How it works](#how-it-works)
-- [Reliability and limitations](#reliability-and-limitations)
-- [Portable releases](#portable-releases)
-- [Security and privacy](#security-and-privacy)
-- [Development](#development)
-- [Release](#release)
+- [🚀 Usage Guide](#usage-guide)
+- [✅ Supported Inputs](#supported-inputs)
+- [📦 Batch Export](#batch-export)
+- [🔤 Text and Font Reconstruction](#text-fonts)
+- [📁 Outputs](#outputs)
+- [⌨️ CLI](#cli)
+- [⚙️ How It Works](#how-it-works)
+- [⚠️ Reliability and Limitations](#limitations)
+- [📦 Portable Releases](#portable-releases)
+- [🔐 Security and Privacy](#security-privacy)
+- [🛠️ Development](#development)
+- [🚀 Release](#release)
+- [📜 License](#license)
 
 ---
 
-# First use
+<a id="usage-guide"></a>
+# 🚀 Usage Guide
 
-## Windows
+## 🪟 Windows (Portable Release)
 
 1. Download from GitHub Releases:
 
@@ -57,7 +63,7 @@ Pinterest-HD-Exporter.cmd
 4. Main menu:
 
 ```text
-1. Auto-export Pinterest Pin (Collage → 4K; static image → highest available source)
+1. Auto-export Pinterest Pin (Collage → automatic maximum native resolution; static image → highest available source)
 2. Export a Pinterest Collage (custom size) / static image original
 3. Batch export Pinterest Pins (paste lines / TXT)
 4. Render an existing capture
@@ -81,7 +87,7 @@ Press Enter to return to the main menu…
 
 You can then process another Pin without restarting the program.
 
-## Linux
+## 🐧 Linux (Portable Release)
 
 ```bash
 chmod +x Pinterest-HD-Exporter.sh
@@ -95,9 +101,49 @@ chmod +x INSTALL_LINUX_DEPS.sh
 ./INSTALL_LINUX_DEPS.sh
 ```
 
+
+## 🛠️ Run from Source (Node.js 22+ Installed)
+
+If you already have **Node.js 22+, npm, and Git** installed, you can clone the repository and run the latest source directly. This mode is useful for development, debugging, or users who prefer a source checkout.
+
+1. On the GitHub repository page, choose **Code → HTTPS**, copy the repository URL, then run:
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+```
+
+2. Install npm dependencies:
+
+```bash
+npm install
+```
+
+3. Install the Chromium build that matches the current Playwright version:
+
+```bash
+npm run setup-browser
+```
+
+4. Start the app:
+
+```bash
+npm start
+```
+
+For later runs, you normally only need:
+
+```bash
+npm start
+```
+
+> [!TIP]
+> The Windows / Linux source launchers also try to bootstrap dependencies on first run. The commands above are the clearest option if you want explicit control over setup.
+
 ---
 
-# Supported inputs
+<a id="supported-inputs"></a>
+# ✅ Supported Inputs
 
 | Input | v1.0.0 behavior |
 |---|---|
@@ -120,7 +166,8 @@ Pinterest documents Collages as layered compositions that can combine full Pins,
 
 ---
 
-# Batch export
+<a id="batch-export"></a>
+# 📦 Batch Export
 
 Choose menu option 3. The program shows a clean input area:
 
@@ -167,7 +214,8 @@ renders/Batch 2026-08-08 210215/
 
 ---
 
-# Text and font reconstruction
+<a id="text-fonts"></a>
+# 🔤 Text and Font Reconstruction
 
 ## Why older builds could match size but still look like a default font
 
@@ -247,7 +295,8 @@ See [`docs/FONTS.md`](docs/FONTS.md).
 
 ---
 
-# Outputs
+<a id="outputs"></a>
+# 📁 Outputs
 
 The visible Pinterest **Pin title** is now the preferred output folder and primary image filename. For a Pin titled `Kawaii PC Wallpaper`:
 
@@ -287,7 +336,8 @@ Batch 2026-08-08 210215/
 
 ---
 
-# CLI
+<a id="cli"></a>
+# ⌨️ CLI
 
 ```bash
 pinterest-hd-exporter export "https://www.pinterest.com/pin/123.../"
@@ -307,7 +357,8 @@ pinterest-hd-exporter export URL --lang zh-CN
 
 ---
 
-# How it works
+<a id="how-it-works"></a>
+# ⚙️ How It Works
 
 Collage:
 
@@ -318,7 +369,7 @@ Target Pin ID
 → layers / masks / transforms / text
 → highest available Pinterest assets
 → local Canvas reconstruction
-→ 4K/custom PNG
+→ automatic maximum native resolution / custom-size PNG
 ```
 
 Observed geometry basis:
@@ -342,7 +393,8 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/RENDERING_MODEL.md
 
 ---
 
-# Reliability and limitations
+<a id="limitations"></a>
+# ⚠️ Reliability and Limitations
 
 Project-side regression coverage includes:
 
@@ -363,7 +415,8 @@ See [`docs/VALIDATION.md`](docs/VALIDATION.md).
 
 ---
 
-# Portable releases
+<a id="portable-releases"></a>
+# 📦 Portable Releases
 
 Tag pushes build:
 
@@ -378,7 +431,8 @@ Source checkouts with Node.js 22+ can also run the platform launcher directly; f
 
 ---
 
-# Security and privacy
+<a id="security-privacy"></a>
+# 🔐 Security and Privacy
 
 Runtime folders are Git-ignored:
 
@@ -396,7 +450,8 @@ See [`docs/SECURITY_AND_PRIVACY.md`](docs/SECURITY_AND_PRIVACY.md).
 
 ---
 
-# Development
+<a id="development"></a>
+# 🛠️ Development
 
 ```bash
 npm install
@@ -426,7 +481,8 @@ src/
 
 ---
 
-# Release
+<a id="release"></a>
+# 🚀 Release
 
 ```bash
 git tag v1.0.0
@@ -435,7 +491,8 @@ git push origin v1.0.0
 
 See [`docs/RELEASE_GUIDE.md`](docs/RELEASE_GUIDE.md).
 
-## License
+<a id="license"></a>
+# 📜 License
 
 The source is made available under the **PolyForm Noncommercial License 1.0.0**. **Commercial use is not permitted.** See [`LICENSE`](LICENSE) for the governing terms.
 
