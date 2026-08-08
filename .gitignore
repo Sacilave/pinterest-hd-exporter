@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Runtime data (may contain authenticated/private Pinterest information)
+data/*
+!data/.gitkeep
+captures/*
+!captures/.gitkeep
+renders/*
+!renders/.gitkeep
+
+# Logs / temp
+*.log
+*.tmp
+*.temp
+*.bak
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Archives created locally
+*.zip
+!docs/**/*.zip
+
+# Local release/build output
+dist/
+runtime/
+*.tar.gz

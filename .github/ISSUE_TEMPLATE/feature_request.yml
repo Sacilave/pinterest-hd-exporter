@@ -1,0 +1,26 @@
+name: Feature request / 功能建议
+description: Suggest a focused export/rendering improvement / 提议明确的导出或渲染改进
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        v1.x focuses on Collage reconstruction and single-Pin static-image export, not Board/Profile bulk downloading.
+        v1.x 核心范围是 Collage 高清重建与单个静态 Pin 高清源图导出，不是 Board/Profile 批量下载器。
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve / 要解决的问题
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior / 建议行为
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Compatibility / privacy notes / 兼容性与隐私说明

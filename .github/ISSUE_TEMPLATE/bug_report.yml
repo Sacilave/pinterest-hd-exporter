@@ -1,0 +1,63 @@
+name: Bug report / 错误报告
+description: Report a reproducible Pin export/render problem / 报告可复现的 Pin 导出或渲染问题
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not upload cookies, tokens, browser profiles, private Pinterest content, or unreviewed capture archives.**
+        **不要上传 Cookie、Token、浏览器 Profile、私人 Pinterest 内容或未经检查的 Capture。**
+  - type: input
+    id: version
+    attributes:
+      label: Version / 版本
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system / 操作系统
+      placeholder: Windows 11 x64 / Ubuntu 24.04 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: pin_type
+    attributes:
+      label: Pin type / Pin 类型
+      description: v1.0.0 supports Collage reconstruction, static-image direct export, runtime font recovery, and batch queues / v1.0.0 支持 Collage 重建、普通静态图导出、Runtime 字体恢复与批量队列
+      options:
+        - Pinterest Collage / Remix Pin
+        - One-image-layer Collage / 单图片图层 Collage
+        - Standard static image Pin / 普通静态图片 Pin
+        - Flat Collage fallback / Collage 成品图降级模式
+        - Video / Idea / Story Pin (unsupported) / 视频、Idea、Story Pin（不支持）
+        - Unsure / 不确定
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened? / 发生了什么？
+      description: Include exact errors after removing sensitive data / 请提供脱敏后的完整错误信息
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps / 复现步骤
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage / 阶段
+      options:
+        - Release launcher / Doctor
+        - Automatic Pin detection / 自动 Pin 检测
+        - Capture
+        - Render
+        - Reference validation
+    validations:
+      required: true

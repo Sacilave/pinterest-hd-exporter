@@ -1,0 +1,80 @@
+name: Release portable packages
+on:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            asset: windows-x64
+          - os: ubuntu-latest
+            asset: linux-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Install Chromium (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:PLAYWRIGHT_BROWSERS_PATH="0"
+          npx playwright install chromium
+      - name: Install Chromium and Linux system dependencies
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          export PLAYWRIGHT_BROWSERS_PATH=0
+          npx playwright install --with-deps chromium
+      - name: Verify browser
+        shell: bash
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: '0'
+          PINTEREST_HD_EXPORTER_LANG: en
+        run: node src/doctor.mjs
+      - name: Build portable directory
+        shell: bash
+        run: node scripts/package-portable.mjs ${{ matrix.asset }}
+      - name: Pack Windows release
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist/Pinterest-HD-Exporter-v*-windows-x64/*" -DestinationPath "dist/Pinterest-HD-Exporter-${{ github.ref_name }}-windows-x64.zip"
+      - name: Pack Linux release
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          DIR=$(find dist -maxdepth 1 -type d -name 'Pinterest-HD-Exporter-v*-linux-x64' -print -quit)
+          tar -C "$(dirname "$DIR")" -czf "dist/Pinterest-HD-Exporter-${GITHUB_REF_NAME}-linux-x64.tar.gz" "$(basename "$DIR")"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" release-assets/* \
+            --verify-tag \
+            --generate-notes \
+            --title "Pinterest HD Exporter ${GITHUB_REF_NAME}"

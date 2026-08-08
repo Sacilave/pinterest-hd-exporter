@@ -1,0 +1,29 @@
+{
+  "name": "pinterest-hd-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reconstruct Pinterest Collages with high-resolution assets and Pinterest Web text/font modeling; export static-image originals and batch URL/TXT queues.",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "pinterest-hd-exporter": "./src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "export": "node src/cli.mjs export",
+    "capture": "node src/cli.mjs capture",
+    "render": "node src/cli.mjs render",
+    "doctor": "node src/cli.mjs doctor",
+    "setup-browser": "playwright install chromium",
+    "check": "node --check src/cli.mjs && node --check src/i18n.mjs && node --check src/core/shuffle.mjs && node --check src/core/pin.mjs && node --check src/core/fonts.mjs && node --check src/core/text-style.mjs && node --check src/core/batch.mjs && node --check src/core/output-name.mjs && node --check src/core/capture.mjs && node --check src/render.mjs && node --check src/doctor.mjs && node --check src/version.mjs && node --check scripts/package-portable.mjs",
+    "test": "node tests/smoke.mjs",
+    "batch": "node src/cli.mjs batch"
+  },
+  "dependencies": {
+    "adm-zip": "0.5.18",
+    "playwright": "1.61.1"
+  }
+}
